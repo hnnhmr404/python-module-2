@@ -26,19 +26,19 @@ def raise_water_error():
 def test_custom_errors() -> None:
     print("=== Custom Garden Errors Demo ===")
 
-    print("Testing PlantError...")
+    print("\nTesting PlantError...")
     try:
         raise_plant_error()
     except PlantError as e:
         print(f"Caught PlantError: {e}")
 
-    print("Testing WaterError...")
+    print("\nTesting WaterError...")
     try:
         raise_water_error()
     except WaterError as e:
         print(f"Caught WaterError: {e}")
 
-    print("Testing catching all garden errors...")
+    print("\nTesting catching all garden errors...")
     try:
         raise_plant_error()
     except GardenError as e:
@@ -49,7 +49,7 @@ def test_custom_errors() -> None:
     except GardenError as e:
         print(f"Caught GardenError: {e}")
 
-    print("All custom error types work correctly!")
+    print("\nAll custom error types work correctly!")
 
 
 if __name__ == "__main__":

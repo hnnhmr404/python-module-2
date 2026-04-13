@@ -5,7 +5,7 @@ def input_temperature(temp_str: str) -> int:
 
 
 def test_temperature() -> None:
-    print("=== Garden Temperature ===")
+    print("=== Garden Temperature ===\n")
 
     tests = ["25", "abc"]
 
@@ -13,11 +13,11 @@ def test_temperature() -> None:
         print(f"Input data is '{t}'")
         try:
             temp = input_temperature(t)
-            print(f"Temperature is now {temp}°C")
-        except Exception as e:
-            print(f"Caught input_temperature error: {e}")
+            print(f"Temperature is now {temp}°C\n")
+        except ValueError as e:
+            print(f"Caught input_temperature error: {e}\n")
 
-    print("All tests completed- program didn't crash!")
+    print("All tests completed - program didn't crash!")
 
 
 if __name__ == "__main__":

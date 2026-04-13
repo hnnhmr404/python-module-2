@@ -15,12 +15,14 @@ def water_plant(plant_name: str) -> None:
 def test_watering_system() -> None:
     print("=== Garden Watering System ===")
 
-    print("Testing valid plants...")
+    print("\nTesting valid plants...")
     try:
         print("Opening watering system")
-        water_plant("Tomato")
-        water_plant("Lettuce")
-        water_plant("Carrots")
+
+        plants = ["Tomato", "Lettuce", "Carrots"]
+        for p in plants:
+            water_plant(p)
+
     except PlantError as e:
         print(f"Caught PlantError: {e}")
         print(".. ending tests and returning to main")
@@ -28,11 +30,14 @@ def test_watering_system() -> None:
     finally:
         print("Closing watering system")
 
-    print("Testing invalid plants...")
+    print("\nTesting invalid plants...")
     try:
         print("Opening watering system")
-        water_plant("Tomato")
-        water_plant("lettuce")  # invalid
+
+        plants = ["Tomato", "lettuce"]  # error inside loop
+        for p in plants:
+            water_plant(p)
+
     except PlantError as e:
         print(f"Caught PlantError: {e}")
         print(".. ending tests and returning to main")
@@ -43,7 +48,7 @@ def test_watering_system() -> None:
 
 def main() -> None:
     test_watering_system()
-    print("Cleanup always happens, even with errors!")
+    print("\nCleanup always happens, even with errors!")
 
 
 if __name__ == "__main__":
